@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School of Hard Knocks • Real Stories</title>
+    <meta name="description" content="Learn financial freedom from real millionaires &amp; billionaires. Street-smart storytelling, not textbooks.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ffd700;
+            --dark: #0a0a0a;
+            --gray: #1a1a1a;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--dark);
+            color: #eee;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        nav a {
+            color: #ddd;
+            margin: 0 1.2rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--primary);
+        }
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://picsum.photos/id/1015/2000/1200') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+        }
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #ccc;
+        }
+        .cta-btn {
+            background: var(--primary);
+            color: #000;
+            padding: 16px 48px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background: #ffed4e;
+        }
+        section {
+            padding: 100px 5%;
+        }
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--primary);
+        }
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .story-card {
+            background: var(--gray);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.4s;
+        }
+        .story-card:hover {
+            transform: translateY(-15px);
+        }
+        .story-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .story-card .content {
+            padding: 1.5rem;
+        }
+        .story-card h3 {
+            margin: 0.5rem 0;
+            color: var(--primary);
+        }
+        .video-player {
+            position: relative;
+            background: #000;
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+        .video-placeholder {
+            background: linear-gradient(45deg, #ff9900, #ffd700);
+            height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 2rem;
+            font-weight: bold;
+            position: relative;
+        }
+        .play-btn {
+            font-size: 5rem;
+            opacity: 0.9;
+        }
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        footer {
+            background: #050505;
+            padding: 4rem 5% 2rem;
+            text-align: center;
+        }
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--gray);
+            padding: 3rem;
+            border-radius: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 16px;
+            margin: 12px 0;
+            background: #222;
+            border: 1px solid #444;
+            border-radius: 8px;
+            color: white;
+            font-size: 1.1rem;
+        }
+        .success-msg {
+            color: #4ade80;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">HARD KNOCKS</a>
+        <nav>
+            <a href="#stories">Stories</a>
+            <a href="#interviews">Interviews</a>
+            <a href="#courses">Courses</a>
+            <a href="#join">Join</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Real Stories.<br>Real Money.<br>Real Results.</h1>
+            <p>Street interviews with millionaires &amp; billionaires.<br>No fluff. Just hard-earned wisdom.</p>
+            <button onclick="document.getElementById('join-form').scrollIntoView({behavior: 'smooth'})" class="cta-btn">START YOUR STORY TODAY</button>
+            <p style="margin-top: 2rem; font-size: 1.1rem;">👇 Watch the latest story below</p>
+        </div>
+    </section>
+
+    <!-- VIDEO STORYTELLING -->
+    <section id="interviews" style="background: #111; text-align:center;">
+        <div class="section-title">Latest Story</div>
+        <div class="video-player">
+            <div class="video-placeholder" onclick="alert('In a real site this would play an embedded YouTube video or your own MP4.')">
+                <i class="fas fa-play-circle play-btn"></i>
+                <p style="position:absolute; bottom:30px; font-size:1.4rem;">"How I Made My First Million at 23" — James Dumoulin Style</p>
+            </div>
+        </div>
+        <p style="max-width:700px; margin:2rem auto; font-size:1.2rem;">
+            Mindset isn't a tool. It's the foundation. Watch real people share how they went from broke to wealthy.
+        </p>
+    </section>
+
+    <!-- STATS -->
+    <section style="background:var(--gray);">
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">17M+</div>
+                <p>Followers Worldwide</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <p>Millionaire Interviews</p>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">$8M+</div>
+                <p>Revenue Generated</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUCCESS STORIES -->
+    <section id="stories">
+        <h2 class="section-title">Success Stories</h2>
+        <div class="stories-grid">
+            <div class="story-card">
+                <img src="https://picsum.photos/id/237/600/400" alt="Story 1">
+                <div class="content">
+                    <h3>From Chick-fil-A to 7 Figures</h3>
+                    <p>James started with nothing. Now he runs a multi-million dollar media brand.</p>
+                    <button onclick="alert('Full story coming soon!')" style="margin-top:1rem; padding:10px 24px; background:#ffd700; color:black; border:none; border-radius:50px; cursor:pointer;">Read Full Story</button>
+                </div>
+            </div>
+            <div class="story-card">
+                <img src="https://picsum.photos/id/201/600/400" alt="Story 2">
+                <div class="content">
+                    <h3>Real Estate Empire at 27</h3>
+                    <p>"I failed 9 times before I made it. Here's what I learned on the 10th try."</p>
+                    <button onclick="alert('Full story coming soon!')" style="margin-top:1rem; padding:10px 24px; background:#ffd700; color:black; border:none; border-radius:50px; cursor:pointer;">Read Full Story</button>
+                </div>
+            </div>
+            <div class="story-card">
+                <img src="https://picsum.photos/id/180/600/400" alt="Story 3">
+                <div class="content">
+                    <h3>From $0 to $10M in Crypto</h3>
+                    <p>The brutal lessons no one tells you about building generational wealth.</p>
+                    <button onclick="alert('Full story coming soon!')" style="margin-top:1rem; padding:10px 24px; background:#ffd700; color:black; border:none; border-radius:50px; cursor:pointer;">Read Full Story</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES TEASER -->
+    <section id="courses" style="background:#111;">
+        <h2 class="section-title">Masterclasses &amp; Challenges</h2>
+        <div style="max-width:800px; margin:0 auto; text-align:center;">
+            <h3 style="color:var(--primary); font-size:2rem;">30-Day Hard Knocks Hustle</h3>
+            <p style="font-size:1.3rem; margin:1.5rem 0;">Daily lessons, accountability, and direct access to proven strategies from real winners.</p>
+            <button onclick="document.getElementById('join-form').scrollIntoView({behavior:'smooth'})" class="cta-btn" style="font-size:1.1rem; padding:14px 40px;">Enroll Now — Only $49/mo</button>
+        </div>
+    </section>
+
+    <!-- JOIN FORM -->
+    <section id="join" style="background:var(--gray);">
+        <div class="form-container">
+            <h2 class="section-title" style="margin-bottom:1.5rem;">Start Your Journey</h2>
+            <p style="text-align:center; margin-bottom:2rem;">Tell us your goals. We'll send you free starter resources + exclusive content.</p>
+            
+            <form id="storyForm" action="https://formspree.io/f/xnjrbvaz" method="POST">
+                <input type="text" name="name" placeholder="Your Full Name" required>
+                <input type="email" name="email" placeholder="Your Email Address" required>
+                <input type="tel" name="phone" placeholder="Phone (optional)">
+                <textarea name="message" rows="5" placeholder="What’s your biggest financial goal right now? (e.g. Quit my job, make first $10k online, etc.)" required></textarea>
+                
+                <!-- Hidden field for your email tracking -->
+                <input type="hidden" name="_subject" value="New Story Form Submission - School of Hard Knocks">
+                <input type="hidden" name="_next" value="https://yourdomain.com/thankyou.html">
+                
+                <button type="submit" class="cta-btn" style="width:100%; margin-top:1rem;">SEND MY STORY →</button>
+            </form>
+            
+            <div id="successMsg" class="success-msg">
+                ✅ Thank you! Your story has been received. Check your email soon.
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 School of Hard Knocks • Built for Real Hustlers</p>
+        <p style="margin-top:1rem;">
+            <a href="#" style="color:#aaa; margin:0 15px;">Instagram</a>
+            <a href="#" style="color:#aaa; margin:0 15px;">YouTube</a>
+            <a href="#" style="color:#aaa; margin:0 15px;">TikTok</a>
+        </p>
+        <p style="margin-top:2rem; font-size:0.9rem; color:#666;">
+            All rights reserved. This is a demo template for Jason.
+        </p>
+    </footer>
+
+    <script>
+        // Form handling with Formspree
+        const form = document.getElementById('storyForm');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(e) {
+            // You can customize this success handling
+            setTimeout(() => {
+                successMsg.style.display = 'block';
+                form.reset();
+            }, 800);
+        });
+
+        // Smooth scrolling for nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Keyboard shortcut demo
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "TEXTAREA") {
+                document.getElementById('storyForm').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    </script>
+</body>
+  </html>
